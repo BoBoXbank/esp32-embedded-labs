@@ -1,0 +1,18 @@
+# Wi-Fi / MQTT credentials — copy include/secrets.example.h to include/secrets.h locally
+secrets.h
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+.vscode/
+.clang_complete
+.gcc-flags.json
+.ccls
+
+# Wokwi
+*.vcd
+
+# OS
+.DS_Store
+Thumbs.db

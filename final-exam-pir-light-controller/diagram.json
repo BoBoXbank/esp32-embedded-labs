@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "author": "exam",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -110, "left": 160, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -20,
+      "left": 142,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 227,
+      "left": 163.2,
+      "attrs": { "color": "green", "label": "Auto/Manual" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 255.8,
+      "left": 297.6,
+      "attrs": { "color": "red", "label": "ON/OFF" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pull1",
+      "top": 196.25,
+      "left": 181,
+      "rotate": 180,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pull2",
+      "top": 150,
+      "left": 240,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -120.8,
+      "left": -189.78,
+      "attrs": {}
+    },
+    { "type": "wokwi-oled-ssd1306", "id": "oled1", "top": -140, "left": 100, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled2",
+      "top": -236.86,
+      "left": -38.17,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 85.1, "left": -163.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:D5", "r1:2", "green", [] ],
+    [ "r1:1", "led1:A", "green", [] ],
+    [ "esp:GND.1", "pir1:GND", "black", [ "h33.1", "v-168.2" ] ],
+    [ "esp:3V3", "pir1:VCC", "red", [ "h61.9", "v-168.1", "h-96" ] ],
+    [ "esp:D33", "pir1:OUT", "green", [ "h-33.8", "v-91.3", "h105.74" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "h84.2", "v217" ] ],
+    [ "btn1:1.l", "esp:RX2", "blue", [ "h-28.8", "v-129.2" ] ],
+    [ "btn1:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:RX2", "r_pull1:1", "red", [] ],
+    [ "r_pull1:2", "esp:3V3", "red", [] ],
+    [ "btn2:1.l", "esp:TX2", "blue", [ "v-206.2" ] ],
+    [ "btn2:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:TX2", "r_pull2:1", "red", [] ],
+    [ "r_pull2:2", "esp:3V3", "red", [] ],
+    [ "oled2:GND", "esp:GND.2", "black", [ "v-19.2", "h-28.8", "v403.2" ] ],
+    [ "oled2:VCC", "esp:3V3", "red", [ "v-28.8", "h182.55", "v412.8" ] ],
+    [ "oled2:SDA", "esp:D21", "green", [ "v163.2", "h96.07", "v124.8" ] ],
+    [ "oled2:SCL", "esp:D22", "green", [ "v-19.2", "h125.1", "v288" ] ],
+    [ "pot1:SIG", "esp:D27", "green", [ "v0" ] ],
+    [ "pot1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v67.2", "h191.2" ] ]
+  ],
+  "serialMonitor": { "convertEol": true, "display": "terminal", "newline": "lf" },
+  "dependencies": {}
+}
